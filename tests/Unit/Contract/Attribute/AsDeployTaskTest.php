@@ -159,10 +159,8 @@ final class AsDeployTaskTest extends TestCase
         $result = AsDeployTask::groupsOf($task);
 
         self::assertNotNull($result);
+        // assertSame checks keys as well as values: keys must be 0 and 1 (list), not the gap keys.
         self::assertSame(['predeploy', 'postdeploy'], $result);
-        // Keys must be 0 and 1 (list), not the string keys from the attribute.
-        self::assertSame(0, \array_key_first($result));
-        self::assertSame(1, \array_key_last($result));
     }
 
     public function testEnvsOfReturnsNullWhenAttributeMissing(): void
@@ -194,10 +192,8 @@ final class AsDeployTaskTest extends TestCase
         $result = AsDeployTask::envsOf($task);
 
         self::assertNotNull($result);
+        // assertSame checks keys as well as values: keys must be 0 and 1 (list), not the gap keys.
         self::assertSame(['dev', 'prod'], $result);
-        // Keys must be 0 and 1 (list), not the gap keys from the attribute.
-        self::assertSame(0, \array_key_first($result));
-        self::assertSame(1, \array_key_last($result));
     }
 
     public function testTimeoutOfReturnsDeclaredTimeout(): void
