@@ -28,7 +28,6 @@ final class TaskResultTest extends TestCase
         // The former int backing claimed to map to CLI exit codes, but no code path
         // ever used it as one (the run command exits via Command::* and EX_TEMPFAIL)
         // and nothing persists or rehydrates it — keep it a pure value set.
-        // @phpstan-ignore method.impossibleType (contract pin: fails if the enum grows a backing again)
         self::assertFalse((new \ReflectionEnum(TaskResult::class))->isBacked());
     }
 }
